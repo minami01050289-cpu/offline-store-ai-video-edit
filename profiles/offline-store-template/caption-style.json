@@ -1,0 +1,30 @@
+{
+  "primary_host_or_staff": {
+    "trackName": "Host_Staff",
+    "fontFamily": "Noto Sans SC",
+    "fontSize": "54px",
+    "fontWeight": 600,
+    "color": "#FFFFFF",
+    "strokeColor": "#000000",
+    "strokeWidth": 6,
+    "textShadow": "0 3px 10px rgba(0,0,0,0.85)",
+    "displayMode": "single",
+    "highlightUnit": "off",
+    "align": "center",
+    "lineHeight": 1.3
+  },
+  "secondary_guest_or_customer": {
+    "trackName": "Guest_Customer",
+    "fontFamily": "Xinqingnian Ti",
+    "fontSize": "54px",
+    "fontWeight": 400,
+    "color": "#FFF0A6",
+    "strokeColor": "#000000",
+    "strokeWidth": 6,
+    "textShadow": "0 3px 10px rgba(0,0,0,0.85)",
+    "displayMode": "single",
+    "highlightUnit": "off",
+    "align": "center",
+    "lineHeight": 1.3
+  }
+}

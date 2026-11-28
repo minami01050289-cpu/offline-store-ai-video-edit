@@ -1,0 +1,15 @@
+# Optional Compliance & Forbidden Terms Template (Offline Store Profile)
+# Lines starting with `#` are comments. Separate terms with commas, `、`, or newlines.
+# Customize freely per industry & platform policy before deploying to a store.
+
+# 1. General advertising absolutes (evaluate in context)
+最, 第一, 绝对, 100%, 国家级, 顶级
+
+# 2. Example regulated / service-industry sensitive terms (uncomment or edit as needed)
+# 医疗资质, 绝对安全, 根治, 永久有效
+
+# 3. Example restricted honorifics / unverified credential claims (optional)
+# 院长, 专家, 教授
+
+# 4. Example mandatory spelling standardization (block undesired homophone if required)
+# 纹

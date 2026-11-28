@@ -1,0 +1,37 @@
+{
+  "task_id": "20261128_example_demo",
+  "project_name": "1128-demo",
+  "source_dir": "/path/to/raw_clips",
+  "stage": "USER_REVIEW",
+  "updated_at": "2026-11-28T12:00:00+08:00",
+  "workflow_profile": "offline-store-template",
+  "chatcut": {
+    "project_id": "00000000-0000-0000-0000-000000000001",
+    "timeline_id": "00000000-0000-0000-0000-000000000002",
+    "timeline_name": "1128-demo v1",
+    "timeline_sha256": "<64-hex-sha256-of-timeline-json>",
+    "fps": 30,
+    "dimensions": [1080, 1920],
+    "duration_frames": 510,
+    "duration_seconds": 17.0,
+    "video_count": 4,
+    "audio_a1_dialogue_count": 4,
+    "audio_a2_sfx_count": 3,
+    "audio_total_count": 7,
+    "linked_pair_count": 4,
+    "caption_tracks": 2,
+    "caption_cards": 5,
+    "captions_enabled": true,
+    "blur_track_count": 0,
+    "bgm": "none_user_self_provided",
+    "exported": false
+  },
+  "verification": {
+    "transcription": "verified_local_whisper",
+    "structure_and_validate_project": "pass_valid_0_issues",
+    "native_audio_audition": "pass_verified_full_mix",
+    "native_visual_qa": "pass_verified_frames",
+    "continuous_human_review": "pending_user_review"
+  },
+  "next_step": "Await user continuous playback review in ChatCut Desktop or Jianying."
+}

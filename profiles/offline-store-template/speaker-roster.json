@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "note": "Register authorized store hosts/staff here so ASR names stay accurate and face-blur never masks staff.",
+  "members": [
+    {
+      "id": "host_01",
+      "display_name": "Host_A",
+      "public_title": "Store Founder",
+      "blur_policy": "NEVER_BLUR",
+      "asr_aliases": [],
+      "reference_photos": [
+        "references/host_01_front.jpg"
+      ]
+    },
+    {
+      "id": "specialist_01",
+      "display_name": "Specialist_B",
+      "public_title": "Lead Designer",
+      "blur_policy": "NEVER_BLUR",
+      "asr_aliases": [],
+      "reference_photos": [
+        "references/specialist_01_front.jpg"
+      ]
+    }
+  ]
+}

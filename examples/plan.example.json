@@ -1,0 +1,62 @@
+[
+  {
+    "seg_id": "S01_hook",
+    "id": "CLIP_001",
+    "source_path": "/path/to/raw/CLIP_001.MOV",
+    "src_in_sec": 4.2,
+    "src_out_sec": 9.0,
+    "source_in_us": 4200000,
+    "start_f": 126,
+    "dur_f": 120,
+    "speed": 1.2,
+    "preserve_pitch": true,
+    "status": "MUST_KEEP",
+    "speaker": "Host",
+    "label": "Opening value hook (4.0s at 1.2x)"
+  },
+  {
+    "seg_id": "S02_guest_question",
+    "id": "CLIP_002",
+    "source_path": "/path/to/raw/CLIP_002.MOV",
+    "src_in_sec": 1.5,
+    "src_out_sec": 5.1,
+    "source_in_us": 1500000,
+    "start_f": 45,
+    "dur_f": 90,
+    "speed": 1.2,
+    "preserve_pitch": true,
+    "status": "MUST_KEEP",
+    "speaker": "Guest",
+    "label": "Guest core concern / conflict hook (3.0s at 1.2x)"
+  },
+  {
+    "seg_id": "S03_host_solution",
+    "id": "CLIP_002",
+    "source_path": "/path/to/raw/CLIP_002.MOV",
+    "src_in_sec": 12.0,
+    "src_out_sec": 19.2,
+    "source_in_us": 12000000,
+    "start_f": 360,
+    "dur_f": 180,
+    "speed": 1.2,
+    "preserve_pitch": true,
+    "status": "MUST_KEEP",
+    "speaker": "Host",
+    "label": "Concise solution with zero repetition (6.0s at 1.2x)"
+  },
+  {
+    "seg_id": "S04_ending_warm",
+    "id": "CLIP_003",
+    "source_path": "/path/to/raw/CLIP_003.MOV",
+    "src_in_sec": 30.0,
+    "src_out_sec": 34.0,
+    "source_in_us": 30000000,
+    "start_f": 900,
+    "dur_f": 120,
+    "speed": 1.0,
+    "preserve_pitch": true,
+    "status": "MUST_KEEP",
+    "speaker": "Host/Guest",
+    "label": "Natural 1.0x unhurried farewell with smooth fade-out (4.0s)"
+  }
+]

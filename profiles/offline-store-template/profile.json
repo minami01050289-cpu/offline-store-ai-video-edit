@@ -1,0 +1,37 @@
+{
+  "profile_id": "offline-store-template",
+  "display_name": "Offline Store Service (Optional Style Pack)",
+  "description": "Optional high-density editing style pack for offline store service, first-person workflows, and customer dialogues.",
+  "pacing": {
+    "mainline_speed": 1.2,
+    "preserve_pitch": true,
+    "ending_speed": 1.0,
+    "zero_repetition_strict": true
+  },
+  "captions": {
+    "mode": "dual_speaker",
+    "style_file": "caption-style.json",
+    "max_single_line_chars": 14,
+    "allow_punctuation": false
+  },
+  "audio": {
+    "sfx_track_enabled": true,
+    "sfx_track_name": "A2_SFX",
+    "sfx_level_db_range": [-20, -15],
+    "bgm_policy": "user_self_provided"
+  },
+  "packaging": {
+    "svg_overlay_enabled": true,
+    "svg_fill_policy": "none_transparent_only",
+    "accent_stroke_color": "#FFF0A6",
+    "highlight_zoom_scale": 1.07
+  },
+  "face_blur_routing": {
+    "multi_face_handheld_or_mirror": "skip_auto_blur_manual_in_editor",
+    "single_face_fixed_camera": "optional_auto_blur_with_staff_whitelist"
+  },
+  "compliance": {
+    "forbidden_words_file": "forbidden-words.txt",
+    "speaker_roster_file": "speaker-roster.json"
+  }
+}

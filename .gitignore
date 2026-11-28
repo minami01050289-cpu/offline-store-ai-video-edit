@@ -1,0 +1,29 @@
+# Local environment & private client profiles
+.env
+profiles/*
+!profiles/offline-store-template/
+/references/
+
+# Task outputs & media artifacts
+analysis/
+backup/
+backups/
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.wav
+*.mp3
+*.m4a
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+[
+  {
+    "clip_id": "CLIP_001",
+    "time_range": "00:04.20 - 00:09.00",
+    "speakers": ["Host"],
+    "observed_facts": "Host introduces the customization session at the reception desk.",
+    "qa_unit": false,
+    "risk_notes": "Clean audio, no background crosstalk."
+  },
+  {
+    "clip_id": "CLIP_002",
+    "time_range": "00:01.50 - 00:19.20",
+    "speakers": ["Guest", "Host"],
+    "observed_facts": "Guest asks whether the first session will look too dark; Host explains building the frame lightly first.",
+    "qa_unit": true,
+    "risk_notes": "Keep question and answer paired; trim repetitive middle phrasing between 05.1s and 12.0s."
+  }
+]
