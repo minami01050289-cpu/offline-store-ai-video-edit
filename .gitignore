@@ -1,5 +1,7 @@
 # Local environment & private client profiles
 .env
+*.local.txt
+tests/private_patterns.local.txt
 profiles/*
 !profiles/offline-store-template/
 /references/
