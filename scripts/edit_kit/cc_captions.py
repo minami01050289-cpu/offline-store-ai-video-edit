@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +18,8 @@ from mcp_client import (
     write_json,
 )
 
-DISALLOWED_CHARS = set("，。！？、；：,.!?;: ")
+DATA_SYMBOLS = frozenset("%‰/-")
+DECIMAL_POINT = re.compile(r"(?<=\d)\.(?=\d)")
 
 STYLE_PRESETS: dict[str, dict[str, Any]] = {
     "plain-readable": {
@@ -123,7 +125,11 @@ def parse_and_validate_srt(
         if max_chars is not None and len(body) > max_chars:
             raise ValueError(f"SRT block #{i} exceeds {max_chars} chars ({len(body)}): {body!r}")
         if not allow_punctuation:
-            bad = [ch for ch in body if ch in DISALLOWED_CHARS]
+            bad = [
+                ch for line in lines[2:] for ch in DECIMAL_POINT.sub("", line.strip())
+                if ch.isspace() or unicodedata.category(ch).startswith("C")
+                or (unicodedata.category(ch).startswith("P") and ch not in DATA_SYMBOLS)
+            ]
             if bad:
                 raise ValueError(
                     f"SRT block #{i} contains disallowed punctuation/space {bad!r}: {body!r}"
