@@ -46,9 +46,9 @@
 
 ## 7. 原生字幕规范（基础默认 + 可选双人分轨）
 - **原生可编辑优先**：使用 ChatCut 原生字幕轨（`cc_captions.py` / `edit_captions`），关闭 KTV 逐字高亮（`highlightUnit: "off"`）。
-- **文本纪律**：单行展示、按语义连续断句（建议最大单行 `<=14` 字，不硬拆专有名词/姓名）、**无标点、无空格、无异常字符**；任何字幕卡**不得跨视频切点**。
+- **文本纪律**：单行展示、按语义连续断句（建议最大单行 `<=14` 字，不硬拆专有名词/姓名）、**无标点、无空格、无异常字符**；对白字幕卡**不得跨视频切点**。独立标题或批注按确认的方案分轨、分区，跨镜时逐一检查切点两侧的遮挡和可读性。
 - **默认基础样式（单轨）**：`Noto Sans SC` 52–54px、Weight 600、纯白 `#FFFFFF` + 黑描边 5–6px + 柔和阴影，确保高亮底色上清晰可读且不挡人脸。
-- **可选风格｜双人分轨字幕**：当启用双人对话 Profile（如 `profiles/offline-store-template/caption-style.json`）时，用 `cc_captions.py import-dual` 将主讲/门店方（白字）与受访/客户方（暖黄 `#FFF0A6`）分入两条独立原生字幕轨，确保 `0` 同轨重叠、`0` 跨轨重叠。
+- **可选风格｜双人分轨字幕**：当启用双人对话 Profile（如 `profiles/offline-store-template/caption-style.json`）时，用 `cc_captions.py import-dual --caption-profile <配置文件>` 将主讲/门店方（白字）与受访/客户方（暖黄 `#FFF0A6`）分入两条独立原生字幕轨，确保 `0` 同轨重叠、`0` 跨轨重叠。
 
 ---
 
