@@ -57,8 +57,11 @@ python scripts/edit_kit/cc_captions.py import-dual \
   --project-id <PROJECT_UUID> --timeline-id <TIMELINE_UUID> \
   --primary-srt ./analysis/YYYYMMDD_task/preview/v1_staff.srt \
   --secondary-srt ./analysis/YYYYMMDD_task/preview/v1_customer.srt \
-  --primary-name "Host_Staff" --secondary-name "Guest_Customer" \
+  --caption-profile ./profiles/offline-store-template/caption-style.json \
   --forbidden-file ./profiles/offline-store-template/forbidden-words.txt
+
+# Explicit --primary-name / --secondary-name and per-track --*-style-json override profile values.
+# Omit --caption-profile to use the built-in presets.
 
 # Inspect caption tracks & card counts on disk
 python scripts/edit_kit/cc_captions.py inspect --project-id <PROJECT_UUID> --timeline-id <TIMELINE_UUID>

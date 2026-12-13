@@ -184,6 +184,46 @@ def count_disk_caption_cards(project_id: str, full_tid: str) -> dict[str, Any]:
     }
 
 
+def dual_track_settings(args):
+    """Resolve both tracks before opening the editor or replacing captions."""
+    profile = read_json(args.caption_profile) if args.caption_profile else {}
+    if not isinstance(profile, dict):
+        raise ValueError("Caption profile must be a JSON object")
+
+    def track(key, name, default_name, override, preset):
+        entry = profile.get(key) if args.caption_profile else STYLE_PRESETS[preset]
+        if not isinstance(entry, dict):
+            raise ValueError(f"Missing or invalid caption profile entry: {key}")
+        style = dict(entry)
+        profile_name = style.pop("trackName", default_name)
+        if name is None:
+            name = profile_name
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"Invalid track name: {key}")
+        if override:
+            style = read_json(override)
+        if not isinstance(style, dict) or not style:
+            raise ValueError(f"Empty or invalid caption style: {key}")
+        return name, style
+
+    primary = track("primary_host_or_staff", args.primary_name, "Host_Primary",
+                    args.primary_style_json, "plain-readable")
+    secondary = track("secondary_guest_or_customer", args.secondary_name, "Guest_Secondary",
+                      args.secondary_style_json, "guest-warm")
+    if primary[0] == secondary[0]:
+        raise ValueError("Caption track names must be distinct")
+    return primary, secondary
+
+
+def imported_track_id(tracks, name):
+    matches = [t for t in tracks if t.get("name") == name]
+    if not matches:
+        matches = [t for t in tracks if name in (t.get("name") or "")]
+    if len(matches) != 1 or not matches[0].get("trackId"):
+        raise ValueError(f"Cannot uniquely identify imported caption track: {name}")
+    return matches[0]["trackId"]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Import, style (single or dual-speaker), and verify native ChatCut captions")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -211,8 +251,9 @@ def main() -> None:
     add_common_import_args(p_dual)
     p_dual.add_argument("--primary-srt", required=True, type=Path, help="SRT for primary speaker (e.g. Host/Staff)")
     p_dual.add_argument("--secondary-srt", required=True, type=Path, help="SRT for secondary speaker (e.g. Guest/Customer)")
-    p_dual.add_argument("--primary-name", default="Host_Primary")
-    p_dual.add_argument("--secondary-name", default="Guest_Secondary")
+    p_dual.add_argument("--caption-profile", type=Path, help="Dual-track caption-style.json")
+    p_dual.add_argument("--primary-name")
+    p_dual.add_argument("--secondary-name")
     p_dual.add_argument("--primary-style-json", type=Path, help="Optional custom style JSON for primary track")
     p_dual.add_argument("--secondary-style-json", type=Path, help="Optional custom style JSON for secondary track")
 
@@ -324,8 +365,7 @@ def main() -> None:
                 f"Cross-track caption overlap between {combined[i][2]} ({combined[i][3]!r}) and {combined[i+1][2]} ({combined[i+1][3]!r})"
             )
 
-    p_style = read_json(args.primary_style_json) if args.primary_style_json else STYLE_PRESETS["plain-readable"]
-    s_style = read_json(args.secondary_style_json) if args.secondary_style_json else STYLE_PRESETS["guest-warm"]
+    (args.primary_name, p_style), (args.secondary_name, s_style) = dual_track_settings(args)
     expected_total = len(p_parsed) + len(s_parsed)
 
     with ChatCutMcpClient("edit-kit-captions-dual") as cc:
@@ -352,8 +392,10 @@ def main() -> None:
             )["texts"][0]
         )
         disk_mid = count_disk_caption_cards(args.project_id, full_tid)
-        t1_id = next(t["trackId"] for t in disk_mid["tracks"] if args.primary_name in (t.get("name") or ""))
-        t2_id = next(t["trackId"] for t in disk_mid["tracks"] if args.secondary_name in (t.get("name") or ""))
+        t1_id = imported_track_id(disk_mid["tracks"], args.primary_name)
+        t2_id = imported_track_id(disk_mid["tracks"], args.secondary_name)
+        if t1_id == t2_id:
+            raise ValueError("Both captions resolved to the same track")
         st = json.loads(
             cc.call_tool(
                 "edit_captions",
